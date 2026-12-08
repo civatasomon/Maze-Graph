@@ -20,8 +20,8 @@ def cango(direction):
 i = 0
 errcnt = 0
 dx = 50
-vertices = 100
-while i < vertices:
+vertices = 10
+while i < vertices - 1:
     direction = random.choice([(mazer_pos[-1][0] + dx, mazer_pos[-1][1]), (mazer_pos[-1][0], mazer_pos[-1][1] + dx), (mazer_pos[-1][0] - dx, mazer_pos[-1][1]), (mazer_pos[-1][0], mazer_pos[-1][1] - dx)])
     # direction = random.choice([(mazer.xcor() + 50, mazer.ycor()), (mazer.xcor(), mazer.ycor() + 50), (mazer.xcor() - 50, mazer.ycor()), (mazer.xcor(), mazer.ycor() - 50)])
     if cango(direction):
