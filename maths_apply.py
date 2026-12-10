@@ -5,15 +5,16 @@ pen = turtle.Turtle()
 # deleter = turtle.Turtle()
 pen.pensize(1)
 # deleter.speed(1)
-pen.speed(0)
+pen.speed(6)
 wn = turtle.Screen()
 wn.bgcolor()
 wn.tracer(1)
 
-grid = only_maths.grid(16, 15)
+grid = only_maths.grid(2, 3)
 middles = only_maths.middle_points(grid)
 path = only_maths.path(middles)
-deleted_edges = only_maths.pierced_edges(path, middles, grid)
+other_paths = only_maths.other_paths(middles, path)
+deleted_edges = only_maths.pierced_edges(path, middles, grid, other_paths)
 
 def draw_grid(grid, deleted_edges):
     pen.pu()
@@ -43,6 +44,7 @@ def draw_grid(grid, deleted_edges):
             else:
                 if [t[i][j], t[i][j+1]] in deleted_edges:
                     pen.goto(t[i][j])
+                    pen.goto(pen.xcor(), pen.ycor() - 1)
                     pen.pd()
                     pen.color("white")
                     pen.goto(t[i][j+1])
