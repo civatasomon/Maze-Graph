@@ -33,11 +33,24 @@ def draw_grid(grid, deleted_edges):
                     pen.pd()
         pen.pu()
 
+def sethead(pos1, pos2):
+    if pos2[0] > pos1[0] and pos1[1] == pos2[1]:
+        pen.seth(0)
+    elif pos2[0] < pos1[0] and pos1[1] == pos2[1]:
+        pen.seth(180)
+    elif pos2[1] > pos1[1] and pos1[0] == pos2[0]:
+        pen.seth(90)
+    elif pos2[1] < pos1[1] and pos1[0] == pos2[0]:
+        pen.seth(270)
+
 def draw_path(path):
     pen.pu()
-    for pos in path:
-        pen.goto(pos)
-        wn.tracer(1)
+    for i in range(len(path)):
+        if i > 0:
+            wn.tracer(0)
+            sethead(path[i - 1], path[i])
+            wn.tracer(1)
+        pen.goto(path[i])
         pen.pd()
 
 if __name__ == "__main__":
