@@ -95,25 +95,21 @@ def other_paths(middles, path):
                                     (x, y + dy),
                                     (x, y - dy)])
             if direction in remaining_pos:
-                print("direction in remaining pos")
                 if direction in current_path:
-                    print("direction in current path")
                     errcnt += 1
                     if errcnt == 4:
                         current_path.clear()
                         current_path.append((first_pos))
                         errcnt = 0
                 else:
-                    print("direction not in current path")
                     errcnt = 0
                     current_path.append((direction))
             elif direction in path:
-                print("directin in main path")
                 current_path.append((direction))
             else: 
                 if direction[0] > -750 and direction[0] < 750 and direction[1] < 360 and direction[1] > -360:
-                    print("direction goes to other paths", direction)
                     current_path.append((direction))
+                    break
             print(direction)
         other_paths.append(current_path)
         for pos in current_path:
@@ -124,8 +120,6 @@ def other_paths(middles, path):
         del(current_path)
         if len(remaining_pos) == 0:
             another = False
-            print("çiş")
-        print("kaka", len(remaining_pos))
     return other_paths
 
 
@@ -149,26 +143,6 @@ def pierced_edges(path, middles, grid, other_paths):
             if current_path[i][1] == current_path[i+1][1]:
                 edge_deletes.append([((current_path[i][0] + current_path[i+1][0])/2, current_path[i][1] + dy/2 ) , ((current_path[i][0] + current_path[i+1][0])/2, current_path[i][1] - dy/2 )])
     return edge_deletes
-
-
-
-# g = grid(5,5)
-# # for row: 1,2,3,4,5,6,8,9,10,12,15,16,18,20,24,30,32,36,40,45,48
-# # for column: 1,2,3,4,5,6,8,10,12,15,16,20,24,25,30,32,40,45,48,50
-# middles = middle_points(g)
-# p = path(middles)
-# other_paths = other_paths(middles, p)
-# edges = pierced_edges(p, middles, g, other_paths)
-
-# print("Middle Points", middles)
-# print("\n\n")
-# print("Deleted Edges", edges)
-# print("\n")
-# print("Grid", g)
-# print("\n")
-# print("Path", p)
-# print("\n\n")
-# print("Other Paths", other_paths)
 
 
 
