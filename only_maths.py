@@ -110,7 +110,6 @@ def other_paths(middles, path):
                 if direction[0] > -750 and direction[0] < 750 and direction[1] < 360 and direction[1] > -360:
                     current_path.append((direction))
                     break
-            print(direction)
         other_paths.append(current_path)
         for pos in current_path:
             try:
