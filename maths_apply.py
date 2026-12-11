@@ -3,12 +3,12 @@ import only_maths
 
 pen = turtle.Turtle()
 pen.pensize(1)
-pen.speed(6)
+pen.speed(0)
 wn = turtle.Screen()
 wn.bgcolor()
 wn.tracer(0)
 
-grid = only_maths.grid(25, 32)
+grid = only_maths.grid(25, 38)
 middles = only_maths.middle_points(grid)
 path = only_maths.path(middles)
 other_paths = only_maths.other_paths(middles, path)

@@ -44,30 +44,21 @@ def cango(direction, all_pos):
         return False
 
 def path(middles):
-    first_pos = middles[0][0]
-    last_pos = middles[-1][-1]
-    all_pos = []
-    all_pos.append((first_pos))
+    first_pos, last_pos = middles[0][0], middles[-1][-1]
+    all_pos = [first_pos]
     dx = 1500/len(middles[0])
     dy = 720/len(middles)
-    errcnt = 0
+    visited = {first_pos}
     while all_pos[-1] != last_pos:
-        x = all_pos[-1][0]
-        y = all_pos[-1][1]
-        direction = random.choice([
-                                    (x + dx, y),
-                                    (x - dx, y),
-                                    (x, y + dy),
-                                    (x, y - dy)])      
-        if cango(direction, all_pos):
-            errcnt = 0
-            all_pos.append((direction))
+        x, y = all_pos[-1]
+        options = [d for d in [(x + dx, y), (x - dx, y), (x, y + dy), (x, y - dy)]
+                    if cango(d, visited)]      
+        if options:
+            step = random.choice(options)
+            all_pos.append(step)
+            visited.add(step)
         else:
-            errcnt += 1
-            if errcnt == 4:
-                all_pos.clear()
-                all_pos.append(first_pos)
-                errcnt = 0
+            all_pos.pop()
     return all_pos
 
 def other_paths(middles, path):
