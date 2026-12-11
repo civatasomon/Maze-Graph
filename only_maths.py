@@ -1,5 +1,7 @@
 import random
 
+WIDTH, HEIGHT = 1500, 720
+
 def closest(value, options):
     best = min(abs(value - o) for o in options)
     return random.choice([o for o in options if abs(value - o) == best])
@@ -11,12 +13,12 @@ def grid(row, column):
     row = closest(row, acceptable_rows)
     column = closest(column, acceptable_columns)
     grid_coords = []
-    dx = 1500/column
-    dy = 720/row
+    dx = WIDTH/column
+    dy = HEIGHT/row
     for j in range(row + 1):
         row_of_cords = []
         for i in range(column + 1):
-            row_of_cords += [(-750 + dx * i , 360 - dy * j)]
+            row_of_cords += [(-WIDTH/2 + dx * i , HEIGHT/2 - dy * j)]
         grid_coords += [row_of_cords]
         del(row_of_cords)
     return grid_coords
@@ -35,7 +37,7 @@ def transposed(layout):
     return [list(column) for column in zip(*layout)]
 
 def cango(direction, all_pos):
-    if direction[0] > -750 and direction[0] < 750 and direction[1] < 360 and direction[1] > -360:
+    if direction[0] > -WIDTH/2 and direction[0] < WIDTH/2 and direction[1] < HEIGHT/2 and direction[1] > -HEIGHT/2:
         if direction in all_pos:
             return False
         else:
@@ -46,8 +48,8 @@ def cango(direction, all_pos):
 def path(middles):
     first_pos, last_pos = middles[0][0], middles[-1][-1]
     all_pos = [first_pos]
-    dx = 1500/len(middles[0])
-    dy = 720/len(middles)
+    dx = WIDTH/len(middles[0])
+    dy = HEIGHT/len(middles)
     visited = {first_pos}
     while all_pos[-1] != last_pos:
         x, y = all_pos[-1]
@@ -62,8 +64,8 @@ def path(middles):
     return all_pos
 
 def other_paths(middles, path):
-    dx = 1500/len(middles[0])
-    dy = 720/len(middles)
+    dx = WIDTH/len(middles[0])
+    dy = HEIGHT/len(middles)
     remaining_pos = []
     for row in middles:
         for middle_pos in row:
@@ -98,7 +100,7 @@ def other_paths(middles, path):
             elif direction in path:
                 current_path.append((direction))
             else: 
-                if direction[0] > -750 and direction[0] < 750 and direction[1] < 360 and direction[1] > -360:
+                if direction[0] > -WIDTH/2 and direction[0] < WIDTH/2 and direction[1] < HEIGHT/2 and direction[1] > -HEIGHT/2:
                     current_path.append((direction))
                     break
         other_paths.append(current_path)
@@ -114,25 +116,17 @@ def other_paths(middles, path):
 
 
 def pierced_edges(path, middles, grid, other_paths):
-    dx = 1500/len(middles[0])
-    dy = 720/len(middles)
-    first_edge = [(grid[0][0]) , (grid[1][0])]
-    last_edge = [(grid[-2][-1]), (grid[-1][-1])]
-    edge_deletes = []
-    edge_deletes.append(first_edge)
-    edge_deletes.append(last_edge)
-    for i in range(len(path) - 1):
-        if path[i][0] == path[i+1][0]:
-            edge_deletes.append([(path[i][0] - dx/2, (path[i][1] + path[i+1][1])/2) , (path[i][0] + dx/2, (path[i][1] + path[i+1][1])/2)])
-        if path[i][1] == path[i+1][1]:
-            edge_deletes.append([((path[i][0] + path[i+1][0])/2, path[i][1] + dy/2 ) , ((path[i][0] + path[i+1][0])/2, path[i][1] - dy/2 )])
+    dx, dy = WIDTH/len(middles[0]), HEIGHT/len(middles)
+    first_edge, last_edge = ((grid[0][0]) , (grid[1][0])), ((grid[-2][-1]), (grid[-1][-1]))
+    edge_deletes = {first_edge, last_edge}
+    edge_deleter(edge_deletes, path, dx, dy)
     for current_path in other_paths:
-        for i in range(len(current_path) - 1):
-            if current_path[i][0] == current_path[i+1][0]:
-                edge_deletes.append([(current_path[i][0] - dx/2, (current_path[i][1] + current_path[i+1][1])/2) , (current_path[i][0] + dx/2, (current_path[i][1] + current_path[i+1][1])/2)])
-            if current_path[i][1] == current_path[i+1][1]:
-                edge_deletes.append([((current_path[i][0] + current_path[i+1][0])/2, current_path[i][1] + dy/2 ) , ((current_path[i][0] + current_path[i+1][0])/2, current_path[i][1] - dy/2 )])
+        edge_deleter(edge_deletes, current_path, dx, dy)
     return edge_deletes
 
-
-
+def edge_deleter(edge_deletes, path, dx, dy):
+    for i in range(len(path) - 1):
+        if path[i][0] == path[i+1][0]:
+            edge_deletes.add(((path[i][0] - dx/2, (path[i][1] + path[i+1][1])/2) , (path[i][0] + dx/2, (path[i][1] + path[i+1][1])/2)))
+        if path[i][1] == path[i+1][1]:
+            edge_deletes.add((((path[i][0] + path[i+1][0])/2, path[i][1] + dy/2 ) , ((path[i][0] + path[i+1][0])/2, path[i][1] - dy/2 )))
